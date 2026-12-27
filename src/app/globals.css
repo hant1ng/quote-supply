@@ -1,0 +1,259 @@
+@import "tailwindcss";
+
+/* Semantic tokens. Light on :root, dark on .dark. Tailwind utilities read these through @theme. */
+:root {
+  --qs-page: #f5f5f5;
+  --qs-surface: #ffffff;
+  --qs-raised: #fefefe;
+  --qs-sunken: #fafafa;
+  --qs-hover: #f4f4f5;
+  --qs-line: #ececec;
+  --qs-line-strong: #e1e1e1;
+  --qs-ink: #202020;
+  --qs-body: #2d2d2d;
+  --qs-muted: #747474;
+  --qs-faint: #a6a6a6;
+  --qs-accent: #fd4b23;
+  --qs-accent-soft: #fff1ed;
+  --qs-accent-ink: #ffffff;
+  --qs-accent-text: #c2361a;
+  --qs-primary: #2d2d2d;
+  --qs-primary-ink: #ffffff;
+  --qs-success: #18b170;
+  --qs-success-soft: #ebf8f2;
+  --qs-success-text: #0f7d4f;
+  --qs-warning: #d99a06;
+  --qs-warning-soft: #fdf6e3;
+  --qs-warning-text: #8a6000;
+  --qs-danger: #e5484d;
+  --qs-danger-soft: #fdeeee;
+  --qs-danger-text: #c4282e;
+  --qs-info: #4d98fe;
+  --qs-info-soft: #eef5ff;
+  --qs-info-text: #1d5fbf;
+  --qs-selected: #ececed;
+  --qs-track: #f4f4f5;
+  --qs-scrim: rgb(13 13 18 / 0.32);
+  --qs-radius-sm: 8px;
+  --qs-radius-md: 10px;
+  --qs-radius-lg: 14px;
+  --qs-radius-xl: 22px;
+  --qs-shadow-card: 0 1px 4px rgb(0 0 0 / 0.05);
+  --qs-shadow-overlay: 0 16px 32px -12px rgb(13 13 18 / 0.12), 0 1px 2px rgb(13 13 18 / 0.05);
+  --qs-shadow-button: 0 9px 8px rgb(0 0 0 / 0.04), inset 0 1px 0 rgb(255 255 255 / 0.18);
+  --qs-space-page: 24px;
+  --qs-space-section: 16px;
+  --qs-text-title: 1.5rem;
+  --qs-text-section: 1.125rem;
+  --qs-text-body: 0.875rem;
+  --qs-text-caption: 0.75rem;
+  color-scheme: light;
+}
+
+.dark {
+  --qs-page: #101010;
+  --qs-surface: #161616;
+  --qs-raised: #1c1c1c;
+  --qs-sunken: #0d0d0d;
+  --qs-hover: #1f1f1f;
+  --qs-line: #262626;
+  --qs-line-strong: #333333;
+  --qs-ink: #ededed;
+  --qs-body: #d6d6d6;
+  --qs-muted: #999999;
+  --qs-faint: #8f8f8f;
+  --qs-accent: #d63f1c;
+  --qs-accent-soft: #3d1f18;
+  --qs-accent-ink: #ffffff;
+  --qs-accent-text: #f99b86;
+  --qs-primary: #ededed;
+  --qs-primary-ink: #161616;
+  --qs-success: #1ec47e;
+  --qs-success-soft: #162a22;
+  --qs-success-text: #4ade80;
+  --qs-warning: #d68a14;
+  --qs-warning-soft: #413319;
+  --qs-warning-text: #f1ad41;
+  --qs-danger: #e56165;
+  --qs-danger-soft: #411c19;
+  --qs-danger-text: #f87171;
+  --qs-info: #69a7fb;
+  --qs-info-soft: #17263d;
+  --qs-info-text: #93c0fd;
+  --qs-selected: #232323;
+  --qs-track: #262626;
+  --qs-scrim: rgb(0 0 0 / 0.6);
+  --qs-shadow-card: 0 0 0 1px #262626;
+  --qs-shadow-overlay: 0 16px 32px -12px rgb(0 0 0 / 0.6), 0 0 0 1px #2e2e2e;
+  --qs-shadow-button: 0 1px 2px rgb(0 0 0 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.06);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --color-page: var(--qs-page);
+  --color-surface: var(--qs-surface);
+  --color-raised: var(--qs-raised);
+  --color-sunken: var(--qs-sunken);
+  --color-hover: var(--qs-hover);
+  --color-line: var(--qs-line);
+  --color-line-strong: var(--qs-line-strong);
+  --color-ink: var(--qs-ink);
+  --color-body: var(--qs-body);
+  --color-muted: var(--qs-muted);
+  --color-faint: var(--qs-faint);
+  --color-accent: var(--qs-accent);
+  --color-accent-soft: var(--qs-accent-soft);
+  --color-accent-ink: var(--qs-accent-ink);
+  --color-accent-text: var(--qs-accent-text);
+  --color-primary: var(--qs-primary);
+  --color-primary-ink: var(--qs-primary-ink);
+  --color-success: var(--qs-success);
+  --color-success-soft: var(--qs-success-soft);
+  --color-success-text: var(--qs-success-text);
+  --color-warning: var(--qs-warning);
+  --color-warning-soft: var(--qs-warning-soft);
+  --color-warning-text: var(--qs-warning-text);
+  --color-danger: var(--qs-danger);
+  --color-danger-soft: var(--qs-danger-soft);
+  --color-danger-text: var(--qs-danger-text);
+  --color-info: var(--qs-info);
+  --color-info-soft: var(--qs-info-soft);
+  --color-info-text: var(--qs-info-text);
+  --color-selected: var(--qs-selected);
+  --color-track: var(--qs-track);
+  --color-scrim: var(--qs-scrim);
+  --radius-sm: var(--qs-radius-sm);
+  --radius-md: var(--qs-radius-md);
+  --radius-lg: var(--qs-radius-lg);
+  --radius-xl: var(--qs-radius-xl);
+  --shadow-card: var(--qs-shadow-card);
+  --shadow-overlay: var(--qs-shadow-overlay);
+  --shadow-button: var(--qs-shadow-button);
+  --spacing-page: var(--qs-space-page);
+  --spacing-section: var(--qs-space-section);
+  --text-title: var(--qs-text-title);
+  --text-section: var(--qs-text-section);
+  --text-body: var(--qs-text-body);
+  --text-caption: var(--qs-text-caption);
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    min-height: 100%;
+    background: var(--qs-page);
+    color: var(--qs-ink);
+    font-family: var(--font-geist-sans), "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  }
+
+  button, input, select, textarea { font: inherit; }
+  a { color: inherit; text-decoration: none; }
+
+  :focus-visible {
+    outline: 2px solid var(--qs-accent);
+    outline-offset: 2px;
+  }
+}
+
+.sheet-wrap {
+  overflow: auto;
+  max-height: min(68vh, 760px);
+  border: 1px solid var(--qs-line);
+  border-radius: var(--qs-radius-lg);
+  background: var(--qs-surface);
+}
+.sheet {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 12px;
+}
+.sheet th,
+.sheet td {
+  border-bottom: 1px solid var(--qs-line);
+  padding: 3px 6px;
+  text-align: left;
+  white-space: nowrap;
+  vertical-align: middle;
+  color: var(--qs-body);
+}
+.sheet thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--qs-sunken);
+  color: var(--qs-muted);
+  font-weight: 550;
+}
+.sheet tfoot td {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  background: var(--qs-surface);
+  font-weight: 600;
+  color: var(--qs-ink);
+  white-space: normal;
+}
+.sheet .num { text-align: right; font-variant-numeric: tabular-nums; }
+.sheet .cell.invalid,
+.sheet input.invalid,
+.sheet select.invalid { border-color: var(--qs-danger); background: var(--qs-danger-soft); }
+.inventory-sheet th,
+.inventory-sheet td {
+  padding: 0.625rem 0.75rem;
+  white-space: nowrap;
+}
+.inventory-sheet th { white-space: nowrap; }
+.inventory-sheet .text-col { text-align: left; }
+.inventory-sheet .num { text-align: right; font-variant-numeric: tabular-nums; }
+.inventory-sheet .action-col { text-align: right; white-space: nowrap; }
+.sheet .cell {
+  height: 28px;
+  min-width: 72px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  padding: 0 6px;
+  color: var(--qs-ink);
+}
+.sheet .cell:hover { background: var(--qs-hover); }
+.sheet .cell:focus { background: var(--qs-surface); border-color: var(--qs-accent); }
+.sheet .cell.wide { min-width: 140px; }
+.sheet .cell.narrow { width: 84px; min-width: 84px; }
+.sheet .cell.date { min-width: 128px; }
+.sheet tbody tr:hover td { background: var(--qs-hover); }
+
+.print-sheet {
+  max-width: 860px;
+  margin: 0 auto;
+  overflow-x: auto;
+  background: #fff;
+  padding: 16px;
+  color: #111;
+}
+@media (min-width: 640px) {
+  .print-sheet { padding: 36px; }
+}
+.print-sheet h1 { text-align: center; letter-spacing: 0.2em; }
+.print-sheet table { width: max-content; min-width: 100%; border-collapse: collapse; }
+.print-sheet th, .print-sheet td { border-bottom: 1px solid #ddd; padding: 6px 4px; text-align: left; color: #111; white-space: nowrap; }
+
+@media print {
+  html, body, .dark body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+  .no-print, .app-chrome { display: none !important; }
+  .print-sheet { padding: 0; max-width: none; overflow: visible; background: #fff; color: #111; }
+  .print-sheet table { width: 100%; min-width: 0; border-collapse: collapse; }
+  .print-sheet th, .print-sheet td { border-bottom: 1px solid #ddd; padding: 6px 4px; text-align: left; color: #111; white-space: normal; }
+  .compact-print tr { break-inside: avoid; page-break-inside: avoid; }
+  .compact-print thead { display: table-header-group; }
+  .sign-footer { break-inside: avoid; page-break-inside: avoid; margin-top: 18px; }
+  @page { margin: 12mm; }
+}
